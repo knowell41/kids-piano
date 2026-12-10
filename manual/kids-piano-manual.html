@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Piano Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&family=Noto+Music&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion for kids, read by parents: friendly, bright, plain words
+   IDEA a set of flip cards in a ring binder, each with a coloured index spine you punch through
+   PICTURE drawings of the real piano: top view, right-side view, and the 15-key keyboard marked per card
+   COLOUR white card, piano black, one bright spine colour per topic, rainbow note colours C..B
+   TYPE Fredoka 600 titles + Nunito text
+   LAYOUT A6 landscape card, 18 mm spine left with two holes, content to the right; screen shows cards in a grid */
+:root{color-scheme:light;--ink:#1b1b1f;--soft:#5a5d66;--line:#d8d9de;--desk:#e9e6df;
+--red:#e8413c;--orange:#f08a24;--yellow:#f5c518;--green:#3fae49;--blue:#2f8cff;--purple:#7b4ddb;--pink:#e85d9e;--teal:#14a3a3;--slate:#4a5568}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:10pt/1.35 Nunito,system-ui,sans-serif;overflow-x:clip}
+.intro{max-width:980px;margin:0 auto;padding:28px 16px 8px;font-size:16px}
+.intro h1{font:600 36px/1.05 Fredoka,system-ui,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+.intro p{margin:0 0 6px;max-width:70ch}
+.deck{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;padding:18px 16px 48px}
+.card{width:148mm;height:105mm;background:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:18mm minmax(0,1fr);box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.08);border-radius:2mm}
+.spine{background:var(--c);position:relative;color:#fff}
+.hole{position:absolute;left:12mm;width:6mm;height:6mm;margin-left:-3mm;border-radius:50%;border:.35mm dashed rgba(255,255,255,.9);background:rgba(255,255,255,.22)}
+.h1{top:9.5mm}.h2{top:89.5mm}
+.num{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) rotate(-90deg);text-align:center;font:600 9pt Fredoka,sans-serif;white-space:nowrap}
+.body{padding:5.5mm 6mm 5mm 6mm;display:flex;flex-direction:column;min-height:0}
+h2{font:600 17pt/1.05 Fredoka,system-ui,sans-serif;margin:0 0 2.5mm;color:var(--ink)}
+h2 small{display:block;font:700 8.5pt Nunito,sans-serif;color:var(--soft);margin-top:1mm}
+p{margin:0 0 2mm}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4mm;align-items:start}
+.row.w6{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+ol,ul{margin:0;padding-left:4.5mm}
+li{margin-bottom:1.4mm}
+b{font-weight:800}
+.big{font:600 12pt/1.2 Fredoka,sans-serif}
+.pill{display:inline-block;padding:.2mm 1.8mm;border-radius:3mm;background:var(--ink);color:#fff;font-weight:800;font-size:9pt;white-space:nowrap}
+.pill.w{background:#fff;color:var(--ink);border:.3mm solid var(--ink)}
+.fig svg{display:block;width:100%;height:auto}
+.fig.kb{margin:1mm 0 2.5mm}
+.tag{font:700 8pt Nunito,sans-serif;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:9pt}
+td,th{text-align:left;padding:1.2mm 1.5mm;border-bottom:.25mm solid var(--line);vertical-align:top}
+th{font-weight:800;color:var(--soft);border-bottom:.4mm solid var(--ink)}
+.notes{display:flex;flex-wrap:wrap;gap:1.1mm;margin:0 0 2.2mm}
+.notes .gap{width:3mm}
+.n{width:6.4mm;height:6.4mm;border-radius:50%;display:inline-grid;place-items:center;font:600 10pt Fredoka,sans-serif;color:#fff;background:var(--k)}
+.n.light{color:var(--ink)}
+.phr{display:flex;align-items:center;gap:2mm}
+.phr .ln{font:700 7.5pt Nunito;color:var(--soft);width:5mm;flex:none}
+.note{margin-top:auto;font-size:8pt;color:var(--soft)}
+.warn{border-left:1mm solid var(--red);padding-left:2.5mm}
+.cover .body{justify-content:space-between}
+#cover-top svg{height:62mm;width:auto;margin:0 auto}
+#top-callouts svg{max-height:70mm}
+.cover h1{font:600 30pt/1 Fredoka,sans-serif;margin:0;letter-spacing:-.01em}
+.cover .sub{font:600 12pt Fredoka,sans-serif;color:var(--soft);margin-top:1mm}
+@media screen and (max-width:620px){.card{zoom:.62}.intro h1{font-size:30px}}
+.card.back{grid-template-columns:minmax(0,1fr) 18mm}
+.card.back .spine{order:2}
+.card.back .hole{left:6mm}
+body.a4 .deck{display:block}
+.sheet{width:210mm;height:297mm;position:relative;background:#fff;margin:0 auto 24px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sheet .card{position:absolute;left:31mm;box-shadow:none;border-radius:0}
+.sheet .s0{top:43.5mm}.sheet .s1{top:148.5mm}
+.sheet .marks{position:absolute;inset:0;width:210mm;height:297mm}
+.sheet .side{position:absolute;left:31mm;top:20mm;font:700 9pt Nunito,sans-serif;color:var(--soft)}
+@media screen and (max-width:900px){.sheet{zoom:.45}}
+@media print{
+  @page{size:148mm 105mm;margin:0}
+  @page sheet{size:210mm 297mm;margin:0}
+  body.a4 .sheet{page:sheet;break-after:page;margin:0;box-shadow:none}
+  body.a4 .card{break-after:auto;page-break-after:auto}
+  body{background:#fff}
+  .intro{display:none}
+  .deck{display:block;padding:0}
+  .card{box-shadow:none;border-radius:0;break-after:page;page-break-after:always}
+  .hole{border-color:rgba(255,255,255,.95)}
+}
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Kids piano user manual</h1>
+  <p><span id="count"></span> cards, each A6 landscape (148 × 105 mm). Punch on the dashed circles: two holes, 80 mm apart, for a standard 2-ring binder.</p>
+</div>
+
+<main class="deck">
+
+<!-- 1 cover -->
+<section class="card cover" style="--c:var(--red)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <div><h1>My Piano</h1><div class="sub">User manual</div></div>
+  <div class="fig" id="cover-top"></div>
+  <p style="margin:0">15 keys, from A to B. Rechargeable battery. Plays Bach.</p>
+</div></section>
+
+<!-- quick reference -->
+<section class="card" style="--c:var(--red)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Quick reference</h2>
+  <table>
+    <thead><tr><th>To do this</th><th>Do this</th></tr></thead>
+    <tbody>
+      <tr><td>Turn on or off</td><td>Push the power button (right side)</td></tr>
+      <tr><td>Change the volume</td><td>Hold left A, tap a white key C (quiet) to B (loud)</td></tr>
+      <tr><td>Normal volume</td><td>Hold left A, tap the A next to the last key</td></tr>
+      <tr><td>Play the Bach piece</td><td>Hold left A and right B together for 1 second</td></tr>
+      <tr><td>Stop the Bach piece</td><td>Press any key</td></tr>
+      <tr><td>Charge</td><td>Micro-USB cable, right side</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- 2 meet -->
+<section class="card" style="--c:var(--blue)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Meet your piano<small>Seen from above, keys toward you</small></h2>
+  <div class="row w6">
+    <div class="fig" id="top-callouts"></div>
+    <ol>
+      <li><b>Keys.</b> 9 white, 6 black.</li>
+      <li><b>Speaker.</b> The sound comes out of the holes.</li>
+      <li><b>Carry handle.</b> Hook your fingers through the slot.</li>
+      <li><b>Power button.</b> Right side, near the back.</li>
+      <li><b>Charging port.</b> Right side, in the middle.</li>
+    </ol>
+  </div>
+</div></section>
+
+<!-- 3 right side -->
+<section class="card" style="--c:var(--blue)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>The right side<small>Turn the piano so its right end faces you</small></h2>
+  <div class="fig" id="side"></div>
+  <div class="row" style="margin-top:2mm">
+    <p><span class="pill">Power button</span><br>Push to turn on. Push again to turn off.</p>
+    <p><span class="pill">Charging port</span><br>Micro-USB. Charges the battery and updates the piano's software.</p>
+  </div>
+</div></section>
+
+<!-- 4 keys -->
+<section class="card" style="--c:var(--purple)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>The keys<small>Lowest on the left, highest on the right</small></h2>
+  <div class="fig kb" id="kb-names"></div>
+  <p>White keys from the left: <b>A B C D E F G A B</b>. The third white key is <b>middle C</b>.</p>
+  <p>A note keeps ringing while you hold its key and fades when you let go. Press as many keys at once as you like.</p>
+</div></section>
+
+<!-- 5 on/off -->
+<section class="card" style="--c:var(--green)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Turning on and off</h2>
+  <div class="row">
+    <div>
+      <p class="big">Push the power button once.</p>
+      <p>The piano says hello with four notes:</p>
+      <div class="notes" id="hello"></div>
+      <p>Now play.</p>
+    </div>
+    <div>
+      <p class="big">Push it again to turn off.</p>
+      <p>Turn it off when you finish, so the battery lasts.</p>
+      <p>If the battery runs empty, the piano turns itself off. See the Battery sounds card.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6 charging -->
+<section class="card" style="--c:var(--green)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Charging</h2>
+  <div class="row w6">
+    <ol>
+      <li>Plug a <b>micro-USB</b> cable into the port on the right side.</li>
+      <li>Plug the other end into a USB phone charger (5 V) or a computer.</li>
+      <li>It charges whether the piano is on or off. You can keep playing while it charges.</li>
+    </ol>
+    <div>
+      <p class="big">About 6 hours</p>
+      <p>to fill an empty battery (typical 18650 cell, charging at 0.5 A).</p>
+    </div>
+  </div>
+  <p class="note">Unplug the cable before carrying the piano by its handle.</p>
+</div></section>
+
+<!-- 7 battery sounds -->
+<section class="card" style="--c:var(--orange)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Battery sounds</h2>
+  <p><b>"Uh-oh": two notes, high then low.</b> The battery is getting low. Charge soon. You hear it at most once a minute.</p>
+  <div class="notes" id="uhoh"></div>
+  <p><b>Four notes going down.</b> The battery is empty and the piano has switched itself off.</p>
+  <div class="notes" id="bye"></div>
+  <p>Charge it, then push the power button <b>twice</b> (off, then on) to start again.</p>
+</div></section>
+
+<!-- 8 volume -->
+<section class="card" style="--c:var(--teal)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Louder or quieter</h2>
+  <div class="fig kb" id="kb-vol"></div>
+  <ol>
+    <li><b>Hold down</b> the first white key on the left (A).</li>
+    <li>While holding it, <b>tap</b> a white key from C to B: <b>C is quietest, B is loudest</b>, and A is normal.</li>
+    <li>A note plays at the new volume. The piano remembers it, even after being switched off.</li>
+  </ol>
+</div></section>
+
+<!-- 9 demo -->
+<section class="card" style="--c:var(--slate)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Listen to Bach<small>Prelude in C major, by Johann Sebastian Bach (1722)</small></h2>
+  <div class="fig kb" id="kb-demo"></div>
+  <p><b>Hold the two end white keys together</b>, the A on the far left and the B on the far right, for <b>one second</b>.</p>
+  <p>The piano plays the whole piece by itself. It takes about 2 minutes. <b>Press any key to stop it.</b></p>
+</div></section>
+
+<!-- 10 songs intro -->
+<section class="card" style="--c:var(--pink)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Playing songs<small>How to read the song cards</small></h2>
+  <div class="fig kb" id="kb-colors"></div>
+  <p>Each note has a colour, and its letter is printed under it. Find the white key with that letter and play from left to right.</p>
+  <div class="fig" id="legend" style="margin:0 0 1.5mm"></div>
+  <p>Colour stickers on the white keys make it even easier.</p>
+</div></section>
+
+<!-- 11 twinkle -->
+<section class="card" style="--c:var(--pink)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Twinkle, Twinkle, Little Star</h2>
+  <div id="song-twinkle"></div>
+</div></section>
+
+<!-- 12 mary -->
+<section class="card" style="--c:var(--pink)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Mary Had a Little Lamb</h2>
+  <div id="song-mary"></div>
+</div></section>
+
+<!-- 13 ode -->
+<section class="card" style="--c:var(--pink)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Ode to Joy<small>Beethoven</small></h2>
+  <div id="song-ode"></div>
+</div></section>
+
+<section class="card" style="--c:var(--pink)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Hot Cross Buns<small>Only three notes: start here</small></h2>
+  <div id="song-hot"></div>
+</div></section>
+
+<section class="card" style="--c:var(--pink)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>London Bridge</h2>
+  <div id="song-london"></div>
+</div></section>
+
+<section class="card" style="--c:var(--pink)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Are You Sleeping?<small>Frère Jacques. Uses the lowest key (A) and the black key F♯</small></h2>
+  <div id="song-frere"></div>
+</div></section>
+
+<section class="card" style="--c:var(--pink)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>Happy Birthday<small>Sing the birthday name on the two notes after "dear". Black keys C♯ and F♯</small></h2>
+  <div id="song-birthday"></div>
+</div></section>
+
+<section class="card" style="--c:var(--pink)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>The Wheels on the Bus<small>Uses the lowest key (A) and the black keys C♯ and F♯</small></h2>
+  <div id="song-wheels"></div>
+</div></section>
+
+<!-- my song -->
+<section class="card" style="--c:var(--pink)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>My own song<small>Write the letters of your tune, then play it to someone</small></h2>
+  <div class="row" style="margin-bottom:2mm"><p style="margin:0">Song name: ______________________</p><p style="margin:0">By: ____________________</p></div>
+  <div id="song-blank"></div>
+</div></section>
+
+<!-- 15 trouble -->
+<section class="card" style="--c:var(--orange)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>If something is wrong</h2>
+  <table>
+    <tbody>
+      <tr><td><b>No hello notes when switched on</b></td><td>Charge it for an hour, then push the button twice.</td></tr>
+      <tr><td><b>Very quiet</b></td><td>Hold left A and tap B for loudest (Louder or quieter card).</td></tr>
+      <tr><td><b>Turned off after four falling notes</b></td><td>Battery empty: charge, then push the button twice.</td></tr>
+      <tr><td><b>A note plays by itself, or a key is silent</b></td><td>A wire inside is loose. Ask the grown-up who built it.</td></tr>
+      <tr><td><b>Buzzes at the loudest setting</b></td><td>Go down one step: hold left A, tap A.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- 16 care -->
+<section class="card" style="--c:var(--slate)"><div class="spine"><i class="hole h1"></i><i class="hole h2"></i><span class="num"></span></div>
+<div class="body">
+  <h2>For grown-ups<small>Care, safety and what is inside</small></h2>
+  <div class="row">
+    <ul class="warn">
+      <li>Keep it dry. Wipe with a dry cloth.</li>
+      <li>A lithium 18650 battery is inside. Only a grown-up changes it: hatch underneath, 2 screws.</li>
+      <li>Use a protected 18650 cell. Stop using it if the case cracks or it gets hot.</li>
+      <li>Supervise young children: small parts inside.</li>
+    </ul>
+    <table>
+      <tbody>
+        <tr><td>Notes</td><td>A3 (220 Hz) to B4 (494 Hz)</td></tr>
+        <tr><td>Size</td><td>176 × 128 × 39 mm</td></tr>
+        <tr><td>Brain</td><td>LilyGO T8 (ESP32)</td></tr>
+        <tr><td>Sound</td><td>MAX98357A amp, 3 W speaker</td></tr>
+        <tr><td>Keys</td><td>Gateron KS-9 switches</td></tr>
+        <tr><td>Battery</td><td>18650 Li-ion, micro-USB charging</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+</main>
+
+<script>
+{
+const COL={C:'var(--red)',D:'var(--orange)',E:'var(--yellow)',F:'var(--green)',G:'var(--blue)',A:'var(--purple)',B:'var(--pink)'};
+const WH=['A','B','C','D','E','F','G','A','B'], OCT=[3,3,4,4,4,4,4,4,4];
+const BL=[0,2,3,5,6,7];   // a black key sits after these white keys
+const BLN=['A♯','C♯','D♯','F♯','G♯','A♯'];
+
+/* keyboard: o.white[i] / o.black[j] = {fill, text, ring} ; o.names shows letters */
+function kb(o){
+  const kw=10,kh=42,bw=6.2,bh=26,X=1,Y=1;
+  let s=`<svg viewBox="0 0 ${9*kw+2} ${kh+2}" role="img" aria-label="${o.label||'Keyboard'}">`;
+  WH.forEach((n,i)=>{const x=X+i*kw,m=(o.white||{})[i];
+    s+=`<rect x="${x}" y="${Y}" width="${kw}" height="${kh}" rx="1.2" fill="#fff" stroke="#1b1b1f" stroke-width=".5"/>`;
+    if(m&&m.ring) s+=`<rect x="${x+.9}" y="${Y+bh+.9}" width="${kw-1.8}" height="${kh-bh-1.8}" rx="1" fill="none" stroke="#1b1b1f" stroke-width="1"/>`;
+    if(m&&m.fill){s+=`<circle cx="${x+kw/2}" cy="${Y+kh-6.5}" r="3.4" fill="${m.fill}"/>`;
+      s+=`<text x="${x+kw/2}" y="${Y+kh-5.2}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="3.8" fill="${m.dark?'#1b1b1f':'#fff'}">${m.text||n}</text>`;}
+    else if(o.names) s+=`<text x="${x+kw/2}" y="${Y+kh-4.5}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="4.2" fill="#1b1b1f">${n}<tspan font-size="2.6" dy=".9">${o.oct?OCT[i]:''}</tspan></text>`;
+    if(m&&m.cap) s+=`<text x="${x+kw/2}" y="${Y+bh+5}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="2.3" fill="#1b1b1f">${m.cap}</text>`;
+  });
+  BL.forEach((wi,j)=>{const x=X+(wi+1)*kw-bw/2;
+    s+=`<rect x="${x}" y="${Y}" width="${bw}" height="${bh}" rx="1" fill="#1b1b1f"/>`;
+    if(o.names) s+=`<text x="${x+bw/2}" y="${Y+bh-3}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="2.9" fill="#fff">${BLN[j]}</text>`;
+  });
+  return s+`</svg>`;
+}
+const $=id=>document.getElementById(id);
+$('kb-names').innerHTML=kb({names:true,oct:true,label:'Keyboard: white keys A3 B3 C4 D4 E4 F4 G4 A4 B4, black keys A sharp 3, C sharp, D sharp, F sharp, G sharp, A sharp 4'});
+const vol={0:{fill:'#1b1b1f',text:'A',ring:true,cap:'HOLD'}};
+const tones=['#bfe9e9','#9adcdc','#72cfcf','#4fc0c0','#2fb0b0','#14a3a3','#0b7f7f'];
+for(let i=0;i<7;i++) vol[i+2]={fill:tones[i],text:String(i+1),dark:i<3,cap:i===0?'quiet':i===6?'loud':i===5?'normal':''};
+$('kb-vol').innerHTML=kb({white:vol,label:'Volume: hold the left A, tap C (1, quiet) to B (7, loud); A is 6, normal'});
+$('kb-demo').innerHTML=kb({white:{0:{fill:'#1b1b1f',text:'A',ring:true,cap:'HOLD'},8:{fill:'#1b1b1f',text:'B',ring:true,cap:'HOLD'}},names:true,label:'Demo: hold the left A and the right B together'});
+const cw={};WH.forEach((n,i)=>cw[i]={fill:COL[n],text:n,dark:n==='E'});
+$('kb-colors').innerHTML=kb({white:cw,label:'Note colours: C red, D orange, E yellow, F green, G blue, A purple, B pink'});
+
+const dots=str=>str.split(' ').map(t=>t==='|'?'<span class="gap"></span>':`<span class="n${t==='E'?' light':''}" style="--k:${COL[t]}">${t}</span>`).join('');
+$('hello').innerHTML=dots('C E G A');
+$('uhoh').innerHTML=dots('A E');
+$('bye').innerHTML=dots('B G E C');
+
+/* ---- music staff, drawn in mm. Treble clef, 4/4, notes C4..B4 ---- */
+const INK='#1b1b1f', LET='CDEFGAB';
+const TXT={C:'#d0312c',D:'#d9740f',E:'#a87f00',F:'#2f9a3a',G:'#1f74db',A:'#6a3cc9',B:'#d2488a'};
+const HEX={C:'#e8413c',D:'#f08a24',E:'#f5c518',F:'#3fae49',G:'#2f8cff',A:'#7b4ddb',B:'#e85d9e'};
+function parse(str){return str.split('|').map(b=>b.trim().split(/\s+/).map(t=>{
+  const m=t.match(/^([A-G])([#b])?(3)?(2|4)?(\.)?(\/{1,2})?$/); if(!m) throw new Error('bad note '+t);
+  let base=m[4]?+m[4]:1; if(m[6])base=m[6].length===2?.25:.5; const d=m[5]?base*1.5:base;
+  return {n:m[1],acc:m[2]||'',lo:!!m[3],d,base,dot:!!m[5]};}));}
+const BLACK=nt=>nt.acc!=='';
+function head(x,y,n,d,blk){
+  const c=blk?INK:HEX[n]; let s='';
+  if(d>=2) s+=`<ellipse cx="${x}" cy="${y}" rx="1.25" ry=".9" transform="rotate(-20 ${x} ${y})" fill="#fff" stroke="${c}" stroke-width=".75"/>`;
+  else s+=`<ellipse cx="${x}" cy="${y}" rx="1.25" ry=".9" transform="rotate(-20 ${x} ${y})" fill="${c}"/>`;
+  s+=`<ellipse cx="${x}" cy="${y}" rx="1.55" ry="1.18" transform="rotate(-20 ${x} ${y})" fill="none" stroke="${INK}" stroke-width=".16"/>`;
+  return s;}
+const PAD=4.0, ACC=.6;
+const unitsOf=b=>b.reduce((a,nt)=>a+Math.max(nt.d,1)+(nt.acc?ACC:0),0);
+/* split bars into rows: fewest rows where every note gets at least minU mm, bars spread evenly */
+function layout(bars,W,minU){
+  const avail=(first,n)=>W-(first?13:8.5)-n*PAD;
+  for(let rows=1;;rows++){
+    const out=[]; let i=0;
+    for(let r=0;r<rows;r++){const cnt=Math.round((bars.length-i)/(rows-r)); out.push(bars.slice(i,i+cnt)); i+=cnt;}
+    if(rows>=bars.length||out.every((row,r)=>avail(r===0,row.length)/row.reduce((a,b)=>a+unitsOf(b),0)>=minU)) return out;
+  }
+}
+function staff(bars,lyr,per,W,ts,minU){ ts=ts||4;
+  const ROWS=layout(bars,W,minU||(lyr?5.0:4.2));
+  const sysH=lyr?26:21, rows=ROWS.length, H=rows*sysH+0.5;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`, li=0;
+  for(let r=0;r<rows;r++){
+    const y0=2.5+r*sysH, bot=y0+8;
+    for(let i=0;i<5;i++) s+=`<line x1="0" x2="${W}" y1="${y0+2*i}" y2="${y0+2*i}" stroke="${INK}" stroke-width=".18"/>`;
+    s+=`<line x1="0" x2="0" y1="${y0}" y2="${bot}" stroke="${INK}" stroke-width=".25"/>`;
+    s+=`<text x="0.6" y="${bot-2}" font-family="'Noto Music',serif" font-size="8.2" fill="${INK}">\u{1D11E}</text>`;
+    let x0=8.5;
+    if(r===0){ s+=`<text x="10" y="${y0+3.95}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="5.6" fill="${INK}">${ts}</text><text x="10" y="${y0+7.95}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="5.6" fill="${INK}">4</text>`; x0=13; }
+    const row=ROWS[r];
+    const units=row.map(unitsOf), tot=units.reduce((a,b)=>a+b,0);
+    const u=(W-x0-row.length*PAD)/tot; let bx=x0;
+    row.forEach((bar,j)=>{
+      const bw=units[j]*u+PAD; let adv=0;
+      bar.forEach(nt=>{
+        if(nt.acc) adv+=ACC;
+        const x=+(bx+3.2+adv*u).toFixed(2), st=LET.indexOf(nt.n)-2-(nt.lo?7:0), y=bot-st, blk=BLACK(nt);
+        if(st<=-2) s+=`<line x1="${x-2.3}" x2="${x+2.3}" y1="${bot+2}" y2="${bot+2}" stroke="${INK}" stroke-width=".18"/>`;
+        if(st<=-4) s+=`<line x1="${x-2.3}" x2="${x+2.3}" y1="${bot+4}" y2="${bot+4}" stroke="${INK}" stroke-width=".18"/>`;
+        if(nt.acc==='#') s+=`<path d="M${x-3.85} ${y-2.3}V${y+2.1}M${x-2.95} ${y-2.1}V${y+2.3}" stroke="${INK}" stroke-width=".2"/><path d="M${x-4.5} ${y-.35}L${x-2.3} ${y-1.05}M${x-4.5} ${y+1.15}L${x-2.3} ${y+.45}" stroke="${INK}" stroke-width=".55"/>`;
+        if(nt.acc==='b') s+=`<path d="M${x-3.9} ${y-4}V${y+1.1}c1.6-.9 2.3-1.6 1.9-2.3c-.4-.6-1.3-.3-1.9 .3" fill="none" stroke="${INK}" stroke-width=".3"/>`;
+        s+=head(x,y,nt.n,nt.d,blk);
+        if(nt.d<4){ const sx=x+1.3; s+=`<line x1="${sx}" x2="${sx}" y1="${y-.35}" y2="${y-7}" stroke="${INK}" stroke-width=".22"/>`;
+          for(let f=0;f<(nt.base===.5?1:nt.base===.25?2:0);f++) s+=`<path d="M${sx} ${y-7+f*1.6}c.2 1.6 2.4 2.2 1.8 4.6c.5-1.6-.6-2.6-1.8-3" fill="${INK}"/>`; }
+        if(nt.dot) s+=`<circle cx="${x+2.5}" cy="${st%2===0?y-1:y}" r=".38" fill="${INK}"/>`;
+        const lab=nt.n+(nt.acc==='#'?'♯':nt.acc==='b'?'♭':'');
+        s+=`<text x="${x}" y="${bot+7.6}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="3.0" fill="${blk?INK:TXT[nt.n]}">${lab}</text>`;
+        if(lyr) s+=`<text x="${x}" y="${bot+11.9}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="2.2" fill="${INK}">${lyr[li++]||''}</text>`;
+        adv+=Math.max(nt.d,1);
+      });
+      const ex=bx+bw, last=r===rows-1&&j===row.length-1;
+      bx=ex;
+      s+= last ? `<line x1="${ex-1.1}" x2="${ex-1.1}" y1="${y0}" y2="${bot}" stroke="${INK}" stroke-width=".22"/><line x1="${ex-.4}" x2="${ex-.4}" y1="${y0}" y2="${bot}" stroke="${INK}" stroke-width=".8"/>`
+               : `<line x1="${ex}" x2="${ex}" y1="${y0}" y2="${bot}" stroke="${INK}" stroke-width=".22"/>`;
+    });
+  }
+  return s+`</svg>`;
+}
+const songs={
+ twinkle:{per:4,n:'C C G G|A A G2|F F E E|D D C2|G G F F|E E D2|G G F F|E E D2|C C G G|A A G2|F F E E|D D C2',
+  ly:'Twin- kle twin- kle lit- tle star, how I won- der what you are. Up a- bove the world so high, like a dia- mond in the sky. Twin- kle twin- kle lit- tle star, how I won- der what you are.'},
+ mary:{per:4,n:'E D C D|E E E2|D D D2|E G G2|E D C D|E E E E|D D E D|C4',
+  ly:'Ma- ry had a lit- tle lamb, lit- tle lamb, lit- tle lamb. Ma- ry had a lit- tle lamb, its fleece was white as snow.'},
+ ode:{per:4,n:'E E F G|G F E D|C C D E|E. D/ D2|E E F G|G F E D|C C D E|D. C/ C2'},
+ hot:{per:2,n:'E D C2|E D C2|C/ C/ C/ C/ D/ D/ D/ D/|E D C2',
+  ly:'Hot cross buns, hot cross buns, one a pen- ny, two a pen- ny, hot cross buns.'},
+ london:{per:4,minU:6,n:'G. A/ G F|E F G2|D E F2|E F G2|G. A/ G F|E F G2|D2 G2|E2 C2',
+  ly:'Lon- don Bridge is fal- ling down, fal- ling down, fal- ling down. Lon- don Bridge is fal- ling down, my fair la- dy.'},
+ frere:{per:4,n:'D E F# D|D E F# D|F# G A2|F# G A2|A/ B/ A/ G/ F# D|A/ B/ A/ G/ F# D|D A3 D2|D A3 D2',
+  ly:'Are you sleep- ing, are you sleep- ing, Bro- ther John, Bro- ther John? Morn- ing bells are ring- ing, morn- ing bells are ring- ing, ding dang dong, ding dang dong.'},
+ birthday:{per:3,ts:3,minU:6.5,pickup:true,n:'A3./ A3//|B3 A3 D|C#2 A3./ A3//|B3 A3 E|D2 A3./ A3//|A F# D|C# B3 G./ G//|F# D E|D2.',
+  ly:'Hap- py birth- day to you, Hap- py birth- day to you, Hap- py birth- day dear (your name), Hap- py birth- day to you!'},
+ wheels:{per:3,pickup:true,n:'A3|D D/ D/ D F#|A F# D2|E C# A32|A F# D A3|D D/ D/ D F#|A F# D2|E2 A3 A3|D4',
+  ly:'The wheels on the bus go round and round, round and round, round and round. The wheels on the bus go round and round, all through the town.'}};
+for(const k in songs){
+  const g=songs[k], bars=parse(g.n), ly=g.ly?g.ly.split(' '):null;
+  const nn=bars.flat().length; if(ly&&ly.length!==nn) console.error(k,'lyrics',ly.length,'notes',nn);
+  const ts=g.ts||4, beats=bars.map(b=>b.reduce((a,x)=>a+x.d,0));
+  if(beats.some((b,i)=>b!==ts&&!(i===0&&g.pickup))) console.error(k,'bad bar',beats);
+  $('song-'+k).innerHTML=staff(bars,ly,g.per,116,ts,g.minU);
+}
+{const cs=document.querySelectorAll('.card');cs.forEach((c,i)=>c.querySelector('.num').textContent=`${i+1} / ${cs.length}`);$('count').textContent=cs.length;}
+$('song-blank').innerHTML=(()=>{const W=116,sysH=17;let s=`<svg viewBox="0 0 ${W} ${4*sysH}" role="img" aria-label="Four empty music staves">`;
+  for(let r=0;r<4;r++){const y0=1.5+r*sysH,bot=y0+8;
+    for(let i=0;i<5;i++) s+=`<line x1="0" x2="${W}" y1="${y0+2*i}" y2="${y0+2*i}" stroke="${INK}" stroke-width=".18"/>`;
+    s+=`<line x1="0" x2="0" y1="${y0}" y2="${bot}" stroke="${INK}" stroke-width=".25"/><line x1="${W}" x2="${W}" y1="${y0}" y2="${bot}" stroke="${INK}" stroke-width=".22"/>`;
+    s+=`<text x="0.6" y="${bot-2}" font-family="'Noto Music',serif" font-size="8.2" fill="${INK}">\u{1D11E}</text>`;
+    for(let j=1;j<4;j++) s+=`<line x1="${8.5+j*(W-8.5)/4}" x2="${8.5+j*(W-8.5)/4}" y1="${y0}" y2="${bot}" stroke="${INK}" stroke-width=".22"/>`;
+    s+=`<line x1="8.5" x2="${W}" y1="${bot+5.5}" y2="${bot+5.5}" stroke="#b9bac0" stroke-width=".2" stroke-dasharray="1 1"/>`;}
+  return s+`</svg>`;})();
+{
+  const cards=[...document.querySelectorAll('.card')];
+  cards.forEach((c,i)=>{ if(i%2) c.classList.add('back'); });
+  if(location.hash==='#a4'){
+    document.body.classList.add('a4');
+    const deck=document.querySelector('.deck'), MM='http://www.w3.org/2000/svg';
+    const marks=n=>{let m=`<svg class="marks" viewBox="0 0 210 297">`;const ys=[43.5,148.5,253.5].slice(0,n+1);
+      ys.forEach(y=>{m+=`<line x1="18" x2="28" y1="${y}" y2="${y}" stroke="#000" stroke-width=".2"/><line x1="182" x2="192" y1="${y}" y2="${y}" stroke="#000" stroke-width=".2"/>`;});
+      [31,179].forEach(x=>{m+=`<line x1="${x}" x2="${x}" y1="30" y2="40" stroke="#000" stroke-width=".2"/><line x1="${x}" x2="${x}" y1="${ys[ys.length-1]+3}" y2="${ys[ys.length-1]+13}" stroke="#000" stroke-width=".2"/>`;});
+      return m+`</svg>`;};
+    for(let s=0;4*s<cards.length;s++){
+      const fr=document.createElement('div'), bk=document.createElement('div'); fr.className=bk.className='sheet';
+      let n=0;
+      [0,1].forEach(slot=>{const f=cards[4*s+2*slot], b=cards[4*s+2*slot+1];
+        if(f){f.classList.add('s'+slot);fr.appendChild(f);n++;} if(b){b.classList.add('s'+slot);bk.appendChild(b);} });
+      fr.insertAdjacentHTML('afterbegin',marks(n)+`<div class="side">Sheet ${s+1}, front</div>`);
+      bk.insertAdjacentHTML('afterbegin',marks(n)+`<div class="side">Sheet ${s+1}, back</div>`);
+      deck.append(fr,bk);
+    }
+  }
+}
+$('legend').innerHTML=(()=>{let s=`<svg viewBox="0 0 116 13" role="img" aria-label="A filled note is 1 beat, a hollow note with a stick 2 beats, a hollow note alone 4 beats">`;
+  [[0,'E',1,'1 beat'],[38,'G',2,'2 beats'],[76,'C',4,'4 beats']].forEach(([x,n,d,t])=>{s+=head(x+3,6,n,d);
+    if(d<4) s+=`<line x1="${x+4.3}" x2="${x+4.3}" y1="5.65" y2="-1" stroke="${INK}" stroke-width=".22"/>`;
+    s+=`<text x="${x+7.5}" y="7.2" font-family="Nunito,sans-serif" font-weight="800" font-size="3.4" fill="${INK}">${t}</text>`;});
+  return s+`</svg>`;})();
+
+/* top view of the piano, from the 3D model (mm, origin at centre, y toward the back) */
+function top(o){
+  const W=176.02,D=128,M=o.m||4,ox=W/2+M,oy=D/2+M;
+  const X=x=>(x+ox).toFixed(2),Y=y=>(oy-y).toFixed(2);
+  let s=`<svg viewBox="0 0 ${W+2*M+(o.side||0)} ${D+2*M}" role="img" aria-label="Top view of the piano">`;
+  s+=`<rect x="${X(-W/2)}" y="${Y(D/2)}" width="${W}" height="${D}" rx="8" fill="#f4f1ea" stroke="#1b1b1f" stroke-width="1.2"/>`;
+  const kp=17.78,y0=-53.4;
+  for(let i=0;i<9;i++) s+=`<rect x="${X(-80.01+i*kp+.25)}" y="${Y(y0+60)}" width="${kp-.5}" height="60" rx="1.5" fill="#fff" stroke="#1b1b1f" stroke-width=".6"/>`;
+  [-62.23,-26.67,-8.89,26.67,44.45,62.23].forEach(x=>s+=`<rect x="${X(x-5)}" y="${Y(y0+60)}" width="10" height="36" rx="1.2" fill="#1b1b1f"/>`);
+  for(let i=0;i<11;i++)for(let j=0;j<5;j++) s+=`<circle cx="${X(-42.5+(i-5)*5.5)}" cy="${Y(45.1+(j-2)*5.5)}" r="1.5" fill="#1b1b1f"/>`;
+  s+=`<rect x="${X(0)}" y="${Y(45.1+11)}" width="53" height="22" rx="11" fill="${o.bg||'#e9e6df'}" stroke="#1b1b1f" stroke-width=".8"/>`;
+  [[-60,-58.5],[60,-58.5],[-82.07,58],[82.07,58]].forEach(([x,y])=>s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="1.7" fill="none" stroke="#9a9aa2" stroke-width=".5"/>`);
+  s+=`<rect x="${X(W/2)-0}" y="${Y(31.5+2.25)}" width="2.6" height="4.5" fill="var(--red)"/>`;
+  s+=`<rect x="${X(W/2)-0}" y="${Y(2.5+6.5)}" width="1.8" height="13" fill="#1b1b1f"/>`;
+  if(o.callouts){
+    const c=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#1b1b1f" stroke="#fff" stroke-width="1"/><text x="${x}" y="${(+y+2.9).toFixed(2)}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="8.5" fill="#fff">${n}</text>`;
+    s+=c(1,X(-71.1),Y(-47));
+    s+=c(2,X(-42.5),Y(45.1+19));
+    s+=c(3,X(37.5),Y(45.1));
+    s+=`<path d="M${X(W/2)+3} ${Y(31.5)}H${X(W/2)+8}" stroke="#1b1b1f" stroke-width=".7"/>`+c(4,+X(W/2)+15,Y(31.5));
+    s+=`<path d="M${X(W/2)+3} ${Y(2.5)}H${X(W/2)+8}" stroke="#1b1b1f" stroke-width=".7"/>`+c(5,+X(W/2)+15,Y(2.5));
+  }
+  return s+`</svg>`;
+}
+$('cover-top').innerHTML=top({m:3,bg:'#fff'});
+$('top-callouts').innerHTML=top({m:9,side:16,callouts:true,bg:'#fff'});
+
+/* right side view: front on the left; button 95.5 mm from front at 12 mm up, USB 66.5 mm at 7 mm up */
+{
+  const L=128,H=32,M=6,sx=1;
+  const X=y=>(M+y).toFixed(2),Z=z=>(M+14+H-z).toFixed(2);
+  let s=`<svg viewBox="0 0 ${L+2*M} ${H+2*M+22}" role="img" aria-label="Right side: power button near the back, charging port in the middle">`;
+  s+=`<rect x="${X(0)}" y="${Z(H)}" width="${L}" height="${H}" rx="3" fill="#f4f1ea" stroke="#1b1b1f" stroke-width="1"/>`;
+  s+=`<path d="M${X(0)} ${Z(H-2.5)}H${X(L)}" stroke="#9a9aa2" stroke-width=".5" stroke-dasharray="1.5 1"/>`;
+  s+=`<rect x="${X(95.5-4)}" y="${Z(12+4)}" width="8" height="8" rx="1.4" fill="var(--red)"/>`;
+  s+=`<rect x="${X(66.5-6.5)}" y="${Z(7+4.5)}" width="13" height="9" rx="1.5" fill="#1b1b1f"/><rect x="${X(66.5-4)}" y="${Z(7+1.4)}" width="8" height="2.8" rx=".8" fill="#6b6e76"/>`;
+  s+=`<text x="${X(0)}" y="${Z(-8)}" font-family="Nunito,sans-serif" font-weight="800" font-size="4.2" fill="#5a5d66">◀ front (keys)</text>`;
+  s+=`<text x="${X(L)}" y="${Z(-8)}" text-anchor="end" font-family="Nunito,sans-serif" font-weight="800" font-size="4.2" fill="#5a5d66">back ▶</text>`;
+  s+=`<path d="M${X(95.5)} ${Z(16.5)}V${Z(H+5)}" stroke="#1b1b1f" stroke-width=".5"/><text x="${X(95.5)}" y="${Z(H+7)}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="4.4" fill="#1b1b1f">Power button</text>`;
+  s+=`<path d="M${X(66.5)} ${Z(2.5)}V${Z(-4)}" stroke="#1b1b1f" stroke-width=".5"/><text x="${X(66.5)}" y="${Z(-8)}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="4.4" fill="#1b1b1f">Charging port</text>`;
+  $('side').innerHTML=s+`</svg>`;
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>loading</title>
+<style>
+  html,body{margin:0;background:#f3f4f6;overflow:hidden;font-family:-apple-system,Helvetica,Arial,sans-serif}
+  canvas{display:block}
+  #labels{position:absolute;inset:0;pointer-events:none}
+  .lab{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #1f2937;border-radius:8px;
+       padding:5px 10px;font-size:19px;font-weight:600;color:#111827;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .lab small{display:block;font-weight:400;font-size:15px;color:#4b5563}
+  #title{position:absolute;left:28px;top:20px;font-size:30px;font-weight:700;color:#111827}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/package/build/three.module.js","three/addons/":"./vendor/package/examples/jsm/"}}</script>
+</head><body>
+<svg id="lines" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg>
+<div id="labels"></div><div id="title"></div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const P = new URLSearchParams(location.hash.slice(1));
+const VIEW = P.get('v') || 'hero';
+const W = innerWidth, H = innerHeight;
+
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(W,H);
+renderer.setClearColor(0xf3f4f6);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+THREE.Object3D.DEFAULT_UP.set(0,0,1);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9ca3af, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(150,-220,320); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.8); fill.position.set(-250,150,120); scene.add(fill);
+
+// ---------- model constants (mm, from the SolidCraft parameters) ----------
+const kp=17.78, Kw=9*kp, plateTop=15.7, swWy=-41.7, swBy=-18.5;
+const mat = (c, o={}) => new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:.05}, o));
+const COL = {base:0x3b82f6, lid:0x60a5fa, plate:0xf59e0b, hatch:0x22c55e};
+
+function edges(mesh, c=0x1f2937, a=.35){
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30),
+    new THREE.LineBasicMaterial({color:c, transparent:true, opacity:a}));
+  mesh.add(e); return mesh;
+}
+function box(sx,sy,sz, x,y,z, color, o){ // x,y,z = min corner
+  const m = new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz), mat(color,o));
+  m.position.set(x+sx/2, y+sy/2, z+sz/2); return edges(m);
+}
+function cyl(r,len, x,y,z, axis, color){ // centre, axis 'x' or 'z'
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,40), mat(color));
+  if(axis==='x') m.rotation.z = Math.PI/2; else m.rotation.x = Math.PI/2;
+  m.position.set(x,y,z); return edges(m,0x1f2937,.2);
+}
+
+// ---------- stand-ins for bought parts ----------
+function switches(){
+  const g = new THREE.Group(); g.name='Switches';
+  const xs = [];
+  for(let i=0;i<9;i++) xs.push([-Kw/2 + kp*(i+.5), swWy]);
+  for(const i of [1,3,4,6,7,8]) xs.push([-Kw/2 + kp*i, swBy]);
+  for(const [x,y] of xs){
+    g.add(box(14,14,5, x-7,y-7,plateTop-5, 0x374151));
+    g.add(box(15.6,15.6,6.6, x-7.8,y-7.8,plateTop, 0x4b5563));
+    g.add(box(4,4,3.9, x-2,y-2,plateTop+6.6, 0xfbbf24));
+  }
+  return g;
+}
+function t8(){
+  const g = new THREE.Group(); g.name='T8';
+  g.add(box(65,26,1.6, 11.61,-10.5,3.9, 0x15803d));
+  g.add(box(18,25.5,3.1, 40,-10.25,5.5, 0xd1d5db, {metalness:.6, roughness:.3}));
+  g.add(box(8,7.4,2.8, 76.61-6,-2.7+0.3,5.5, 0x9ca3af, {metalness:.6}));   // micro-USB
+  g.add(box(6,8,4.5, 14,-4,5.5, 0xf8fafc));                                 // JST battery plug
+  return g;
+}
+function battery(){
+  const g = new THREE.Group(); g.name='Battery';
+  g.add(box(78,21.3,1.5, -72,5.35,2.4, 0x111827));
+  g.add(box(78,1.5,11, -72,5.35,2.4, 0x111827));
+  g.add(box(78,1.5,11, -72,25.15,2.4, 0x111827));
+  g.add(box(1.5,21.3,14, -72,5.35,2.4, 0x111827));
+  g.add(box(1.5,21.3,14, 4.5,5.35,2.4, 0x111827));
+  g.add(cyl(9.3,65, -33,16,2.4+1.5+9.3, 'x', 0x2563eb));
+  return g;
+}
+function speaker(){
+  const g = new THREE.Group(); g.name='Speaker';
+  g.add(box(70,31,17, -42.5-35,45.1-15.5,12.5, 0x1f2937));
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(12,12,.6,48), mat(0x6b7280));
+  cone.rotation.x=Math.PI/2; cone.position.set(-42.5,45.1,29.6); g.add(cone);
+  return g;
+}
+function powerBtn(){
+  const g = new THREE.Group(); g.name='Power';
+  g.add(box(8,8,8, 78.4,27.5,8, 0x9ca3af));
+  g.add(box(2.6,3.4,3.4, 86.4,29.8,10.3, 0xe5e7eb));
+  return g;
+}
+
+// ---------- load the printed parts ----------
+const gltf = await new GLTFLoader().loadAsync('./kids-piano.glb');
+const root = gltf.scene.children[0];
+root.rotation.set(0,0,0); root.scale.set(1,1,1); root.updateMatrixWorld(true);
+const parts = {};
+for(const n of [...root.children]){
+  const m = n; m.geometry.computeVertexNormals();
+  const name = m.name.replace(/_/g,' ');
+  let material;
+  if(name==='Keys'){
+    material = mat(0xf9fafb);
+    material.onBeforeCompile = sh => {
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vZ;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvZ = (modelMatrix*vec4(position,1.)).z;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vZ;\nuniform float zCut;')
+        .replace('vec4 diffuseColor = vec4( diffuse, opacity );',
+                 'vec4 diffuseColor = vec4( vZ > zCut ? vec3(0.07) : diffuse, opacity );');
+      sh.uniforms.zCut = {value: 33.0 + parts.Keys.position.z};
+      material.userData.sh = sh;
+    };
+  } else material = mat({Base:COL.base, Lid:COL.lid, 'Switch Plate':COL.plate, 'Battery Hatch':COL.hatch}[name] ?? 0x999999);
+  m.material = material; edges(m, 0x0f172a, .28);
+  parts[name] = m;
+}
+const extra = {Switches:switches(), T8:t8(), Battery:battery(), Speaker:speaker(), Power:powerBtn()};
+const all = {...parts, ...extra};
+// Keys body moves: its colour cut follows world z, so shift zCut with it
+function place(name, dz=0, dx=0, dy=0){
+  const o = all[name]; o.position.set(dx,dy,dz); scene.add(o);
+}
+
+// ---------- views ----------
+let cam = {pos:[230,-330,260], target:[0,0,12], fov:30};
+let labels = [];   // [text, sub, [x,y,z] anchor, [sx,sy] screen offset px]
+let title = '';
+const steps = {
+  base:      ['Base'],
+  electronics:['Base','T8','Speaker','Power'],
+  battery:   ['Base','T8','Speaker','Power','Battery','Battery Hatch'],
+  plate:     ['Base','T8','Speaker','Power','Battery','Battery Hatch','Switch Plate','Switches'],
+  keys:      ['Base','T8','Speaker','Power','Battery','Battery Hatch','Switch Plate','Switches','Keys'],
+  done:      ['Base','T8','Speaker','Power','Battery','Battery Hatch','Switch Plate','Switches','Keys','Lid'],
+};
+if(VIEW==='hero'){
+  for(const n of steps.done) place(n);
+  cam = {pos:[200,-300,230], target:[0,4,14], fov:22};
+} else if(VIEW==='exploded'){
+  const off = {'Battery Hatch':[0,-165,-35], Battery:[0,-165,-35], Base:[0,0,0], T8:[125,0,0], Speaker:[0,0,55], Power:[32,0,0],
+               'Switch Plate':[0,0,45], Switches:[0,0,72], Keys:[0,0,118], Lid:[0,0,165]};
+  for(const n in off) place(n, off[n][2], off[n][0], off[n][1]);
+  cam = {pos:[360,-520,330], target:[20,-40,50], fov:33};
+  labels = [
+    ['Lid','printed',['Lid',[-1,-1,1]],[-150,-20]],
+    ['Keys','one print: white, then black',['Keys',[-1,-1,1]],[-170,0]],
+    ['15 × Gateron KS-9','push into the plate',['Switches',[-1,-1,0]],[-170,0]],
+    ['Switch plate','printed',['Switch Plate',[-1,-1,0]],[-160,25]],
+    ['Speaker','3 W, under the grille',['Speaker',[1,1,1]],[230,30]],
+    ['LilyGO T8','ESP32 board',['T8',[1,0,1]],[120,-60]],
+    ['Power button','latching, in the right wall',['Power',[1,1,1]],[150,-130]],
+    ['Base','printed',['Base',[-1,-1,0]],[-150,30]],
+    ['18650 cell + holder','taped onto the hatch',['Battery',[-1,0,1]],[-170,-20]],
+    ['Battery hatch','printed, 2 × M2.5 screws',['Battery Hatch',[1,0,-1]],[150,40]],
+  ];
+} else if(steps[VIEW]){
+  for(const n of steps[VIEW]) place(n);
+  cam = {pos:[220,-320,280], target:[0,4,12], fov:27};
+  if(VIEW==='plate') labels=[
+    ['Switch plate','7 × M2.5 × 6–8 screws',['Switch Plate',[-1,-1,1]],[-180,40]],
+    ['15 key switches','clip into the plate first',['Switches',[1,-0.6,1]],[170,90]],
+  ];
+  if(VIEW==='keys') labels=[
+    ['Keys','one printed piece',['Keys',[-1,-1,1]],[-170,40]],
+    ['Key bar','sits on 3 pins at the back',[10,20.6,29.5],[180,-110]],
+  ];
+  if(VIEW==='electronics') labels=[
+    ['LilyGO T8','slides between the rails',['T8',[0,-1,1]],[-40,170]],
+    ['Micro-USB','charging port',[88,2.5,9],[150,-10]],
+    ['Speaker','sits in its fence',['Speaker',[-1,0,1]],[-200,-50]],
+    ['Power button','push into the pocket',['Power',[1,1,1]],[140,-120]],
+    ['Battery opening','closed by the hatch',[-40,16,2],[-230,90]],
+  ];
+  if(VIEW==='battery'){ // piano flipped upside down, hatch lifted off
+    all['Battery Hatch'].position.z=-80; all.Battery.position.z=-80;
+    const flip = new THREE.Group(); flip.rotation.x = Math.PI; flip.position.z = 29.5;
+    for(const n of steps.battery){ scene.remove(all[n]); flip.add(all[n]); }
+    scene.add(flip);
+    cam = {pos:[230,-340,300], target:[-10,-5,50], fov:28};
+    labels=[['Battery hatch','undo 2 screws, lift off',['Battery Hatch',[0.6,-1,1]],[200,40]],
+            ['18650 holder','taped to the inside of the hatch',['Battery',[-0.6,-1,-0.4]],[-200,-30]],
+            ['Bottom of the base','piano upside down',['Base',[-1,-1,1]],[-170,80]]];
+  }
+} else if(VIEW.startsWith('part-')){
+  const n = {base:'Base',lid:'Lid',keys:'Keys',plate:'Switch Plate',hatch:'Battery Hatch'}[VIEW.slice(5)];
+  place(n);
+  const bb = new THREE.Box3().setFromObject(all[n]); const c = bb.getCenter(new THREE.Vector3());
+  const s = bb.getSize(new THREE.Vector3()).length();
+  cam = {pos:[c.x+s*.75, c.y-s*1.1, c.z+s*.9], target:[c.x,c.y,c.z], fov:27};
+}
+if(P.get('lab')==='0') labels=[];
+
+const camera = new THREE.PerspectiveCamera(cam.fov, W/H, 1, 5000);
+camera.up.set(0,0,1); camera.position.set(...cam.pos); camera.lookAt(...cam.target);
+// ground shadow-ish plane
+const g = new THREE.Mesh(new THREE.CircleGeometry(400,64), new THREE.MeshBasicMaterial({color:0xe5e7eb}));
+g.position.z = VIEW==='exploded' ? -75 : (VIEW==='battery' ? -400 : -0.6); // no ground
+renderer.render(scene, camera);
+
+// labels
+scene.updateMatrixWorld(true);
+const svg = document.getElementById('lines'), L = document.getElementById('labels');
+for(const [t,sub,p,off] of labels){
+  let wp;
+  if(typeof p[0]==='string'){ const bb=new THREE.Box3().setFromObject(all[p[0]]); const c=bb.getCenter(new THREE.Vector3()), h=bb.getSize(new THREE.Vector3()).multiplyScalar(.5);
+    const f=p[1]; wp=new THREE.Vector3(c.x+f[0]*h.x*.85, c.y+f[1]*h.y*.85, c.z+f[2]*h.z); }
+  else wp=new THREE.Vector3(...p);
+  const v = wp.project(camera);
+  const x = (v.x+1)/2*W, y = (1-v.y)/2*H, lx = x+off[0], ly = y+off[1];
+  svg.insertAdjacentHTML('beforeend', `<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#1f2937" stroke-width="2"/><circle cx="${x}" cy="${y}" r="4" fill="#1f2937"/>`);
+  const d = document.createElement('div'); d.className='lab'; d.innerHTML = t + (sub?`<small>${sub}</small>`:'');
+  d.style.left = lx+'px'; d.style.top = ly+'px'; L.appendChild(d);
+}
+document.title = 'ready';
+</script></body></html>
