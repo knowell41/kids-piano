@@ -58,7 +58,9 @@ From the bottom up:
 3. The **switch plate** carries the 15 key switches. It sits on 7 posts.
 4. The **keys** are one printed piece. Each key is a flexure that springs back on its own.
    A bar along the back locates on 3 pins. The black keys taper towards the top, so a small
-   finger pressing a black key doesn't push the white keys beside it.
+   finger pressing a black key doesn't push the white keys beside it. Their front faces lean
+   back too: a pressed key tips forward as it goes down, and the slope keeps its front corner
+   at least 1.4 mm clear of the white key in front.
 5. The **lid** clamps the key bar down and has the speaker grille and a carry handle.
 
 ---
@@ -319,7 +321,7 @@ program. Change a parameter and re-export, and everything that depends on it fol
 | `sw_w` | 8.2 mm | Power button pocket |
 | `t8_l`, `t8_w` | 65 / 26 mm | T8 board size |
 | `kgap` | 0.5 mm | Gap between white keys |
-| `bk_c` | 0.8 mm | Gap on each side of a black key |
+| `bk_c` | 0.8 mm | Gap around a black key (sides and front; the front face also slopes back 2.6 mm at the top) |
 | `flex_t` | 0.8 mm | Key hinge thickness |
 | `hc` | 0.2 mm | Battery hatch clearance |
 | `kp` | 17.78 mm | White key pitch |
