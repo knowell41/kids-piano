@@ -343,8 +343,10 @@ the same self-tapping screws bite into it.
 - The case is about 27 mm deep, so the cutter that reaches the floor is about 6 mm thick.
   The base is designed for that: spaces narrower than 6 mm that nothing sits in are filled
   solid (around the corner screw posts, beside the speaker and the handle, between the board
-  rails), and inside corners can come out with a radius of up to 3 mm. The speaker pocket and
-  the battery opening have round corner reliefs so their parts still seat. The power button
+  rails), and inside corners can come out with a radius of up to 3 mm. The area around the
+  speaker is solid up to the rim, so the speaker pocket is one plain pocket cut from the top
+  with no ledges around it. The speaker pocket and the battery opening have round corner
+  reliefs so their parts still seat. The power button
   sits on a plain shelf against the wall, held with hot glue.
 - The battery opening in the floor is only 2.4 mm deep, so it can be cut from below with a
   small cutter. Its corners must stay at or under about 0.6 mm radius for the hatch to fit;
