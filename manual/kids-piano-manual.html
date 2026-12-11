@@ -500,13 +500,13 @@ function top(o){
   const W=176.02,D=128,M=o.m||4,ox=W/2+M,oy=D/2+M;
   const X=x=>(x+ox).toFixed(2),Y=y=>(oy-y).toFixed(2);
   let s=`<svg viewBox="0 0 ${W+2*M+(o.side||0)} ${D+2*M}" role="img" aria-label="Top view of the piano">`;
-  s+=`<rect x="${X(-W/2)}" y="${Y(D/2)}" width="${W}" height="${D}" rx="8" fill="#f4f1ea" stroke="#1b1b1f" stroke-width="1.2"/>`;
+  s+=`<rect x="${X(-W/2)}" y="${Y(D/2)}" width="${W}" height="${D}" rx="8" fill="#facc15" stroke="#1b1b1f" stroke-width="1.2"/>`;
   const kp=17.78,y0=-53.4;
   for(let i=0;i<9;i++) s+=`<rect x="${X(-80.01+i*kp+.25)}" y="${Y(y0+60)}" width="${kp-.5}" height="60" rx="1.5" fill="#fff" stroke="#1b1b1f" stroke-width=".6"/>`;
   [-62.23,-26.67,-8.89,26.67,44.45,62.23].forEach(x=>s+=`<rect x="${X(x-5)}" y="${Y(y0+60)}" width="10" height="36" rx="1.2" fill="#1b1b1f"/>`);
   for(let i=0;i<11;i++)for(let j=0;j<5;j++) s+=`<circle cx="${X(-42.5+(i-5)*5.5)}" cy="${Y(45.1+(j-2)*5.5)}" r="1.5" fill="#1b1b1f"/>`;
   s+=`<rect x="${X(0)}" y="${Y(45.1+11)}" width="53" height="22" rx="11" fill="${o.bg||'#e9e6df'}" stroke="#1b1b1f" stroke-width=".8"/>`;
-  [[-60,-58.5],[60,-58.5],[-82.07,58],[82.07,58]].forEach(([x,y])=>s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="1.7" fill="none" stroke="#9a9aa2" stroke-width=".5"/>`);
+  [[-60,-58.5],[60,-58.5],[-82.07,58],[82.07,58]].forEach(([x,y])=>s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="1.7" fill="none" stroke="#1b1b1f" stroke-width=".5"/>`);
   s+=`<rect x="${X(W/2)-0}" y="${Y(31.5+2.25)}" width="2.6" height="4.5" fill="var(--red)"/>`;
   s+=`<rect x="${X(W/2)-0}" y="${Y(2.5+6.5)}" width="1.8" height="13" fill="#1b1b1f"/>`;
   if(o.callouts){
@@ -527,8 +527,10 @@ $('top-callouts').innerHTML=top({m:9,side:16,callouts:true,bg:'#fff'});
   const L=128,H=32,M=6,sx=1;
   const X=y=>(M+y).toFixed(2),Z=z=>(M+14+H-z).toFixed(2);
   let s=`<svg viewBox="0 0 ${L+2*M} ${H+2*M+22}" role="img" aria-label="Right side: power button near the back, charging port in the middle">`;
-  s+=`<rect x="${X(0)}" y="${Z(H)}" width="${L}" height="${H}" rx="3" fill="#f4f1ea" stroke="#1b1b1f" stroke-width="1"/>`;
-  s+=`<path d="M${X(0)} ${Z(H-2.5)}H${X(L)}" stroke="#9a9aa2" stroke-width=".5" stroke-dasharray="1.5 1"/>`;
+  s+=`<rect x="${X(0)}" y="${Z(H)}" width="${L}" height="${H}" rx="3" fill="#facc15"/>`;                     // lid (yellow)
+  s+=`<rect x="${X(0)}" y="${Z(H-2.5)}" width="${L}" height="${H-2.5}" rx="3" fill="#3b82f6"/>`;            // base (blue)
+  s+=`<rect x="${X(0)}" y="${Z(H)}" width="${L}" height="${H}" rx="3" fill="none" stroke="#1b1b1f" stroke-width="1"/>`;
+  s+=`<path d="M${X(0)} ${Z(H-2.5)}H${X(L)}" stroke="#1b1b1f" stroke-width=".4"/>`;
   s+=`<rect x="${X(95.5-4)}" y="${Z(12+4)}" width="8" height="8" rx="1.4" fill="var(--red)"/>`;
   s+=`<rect x="${X(66.5-6.5)}" y="${Z(7+4.5)}" width="13" height="9" rx="1.5" fill="#1b1b1f"/><rect x="${X(66.5-4)}" y="${Z(7+1.4)}" width="8" height="2.8" rx=".8" fill="#6b6e76"/>`;
   s+=`<text x="${X(0)}" y="${Z(-8)}" font-family="Nunito,sans-serif" font-weight="800" font-size="4.2" fill="#5a5d66">◀ front (keys)</text>`;
