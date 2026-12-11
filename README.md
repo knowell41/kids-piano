@@ -349,15 +349,16 @@ the same self-tapping screws bite into it.
   reliefs so their parts still seat. The power button
   sits on a plain shelf against the wall, held with hot glue.
 - The battery opening in the floor is only 2.4 mm deep, so it can be cut from below with a
-  small cutter. Its corners must stay at or under about 0.6 mm radius for the hatch to fit;
-  mention that in the order notes.
+  small cutter. The hatch and its opening have matching rounded corners (hatch 1 mm, opening
+  1.2 mm, same centres), so the 0.2 mm gap stays even all round and any cutter up to 2.4 mm
+  wide works.
 - The lid is a 2.5 mm plate with only through-cuts and drilled holes, machined from the top
   and bottom. The key window has 1 mm corner radii; ask for those to stay at or under 1 mm,
   because a rounder corner rubs the outer white keys when they are pressed. Only 1.25 mm of
   lid is left between each front countersink and the key window, so don't overtighten the
   front lid screws.
-- The switch-plate holes will have rounded corners too. Test-fit one switch in the machined
-  plate before pressing in all 15.
+- The 14 mm switch-plate holes have 0.5 mm corner radii, the usual size for MX-style plates.
+  Test-fit one switch in the machined plate before pressing in all 15.
 - The battery hatch is opened often, and threads cut into ABS wear out. Brass M2.5 heat-set
   inserts in its two posts last much longer; the holes are not yet sized for them.
 
