@@ -3,3 +3,4 @@ old/
 firmware/build/
 *.wav
 tools/render/vendor/
+printfiles/
