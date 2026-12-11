@@ -238,7 +238,9 @@ Serial commands: `d` plays the demo, `s` stops it, `0`–`6` sets the volume.
 
 - Slide the **T8** between its rails with the micro-USB port at the hole in the right wall.
 - Drop the **speaker** into its fence under the grille, facing up.
-- Push the **power button** into its pocket so the button pokes out of the right wall.
+- Drop the **power button** into its pocket from above, button towards the right wall, so it
+  pokes out through the wall. The pocket is open on top: hold the button in with a dab of hot
+  glue.
 - Fix the MAX98357A anywhere near the T8 (foam tape).
 
 ### 6b. The battery goes on the hatch
@@ -328,6 +330,28 @@ program. Change a parameter and re-export, and everything that depends on it fol
 
 ---
 
+## Ordering the case CNC-machined
+
+`cnc/` has one STEP file per machinable part: `cnc-base.step`, `cnc-lid.step`,
+`cnc-switch-plate.step` and `cnc-battery-hatch.step`. ABS works well: it machines cleanly and
+the same self-tapping screws bite into it.
+
+- The **keys are not for CNC**: the 0.5 mm gaps between keys are too fine for a cutter and the
+  sloped black-key faces need a 5-axis machine. Print them (PETG), or order them 3D-printed in
+  nylon (MJF PA12).
+- The base needs one side setup, for the micro-USB opening in the right wall. Everything else
+  is machined from the top and the bottom. The power-button pocket is open on top so it can be
+  milled (an earlier version had a roof over it, which a manufacturer's check rejected as an
+  undercut).
+- Inside corners come out with about a 0.5 mm radius. The hatch, speaker and power button
+  still fit; the button pocket has small corner reliefs at the front.
+- The switch-plate holes will have rounded corners too. Test-fit one switch in the machined
+  plate before pressing in all 15.
+- The battery hatch is opened often, and threads cut into ABS wear out. Brass M2.5 heat-set
+  inserts in its two posts last much longer; the holes are not yet sized for them.
+
+---
+
 ## Files
 
 ```
@@ -335,6 +359,7 @@ README.md
 piano-*.3mf                  ready-to-print parts (5)
 kids-piano.sc                parametric CAD model (SolidCraft)
 kids-piano-assembly.step     all parts, STEP
+cnc/                         one STEP per part for CNC machining (base, lid, plate, hatch)
 wiring.html                  wiring diagram with notes
 firmware/kids_piano/         ESP32 firmware (Arduino)
 firmware/bach-prelude-preview.m4a
