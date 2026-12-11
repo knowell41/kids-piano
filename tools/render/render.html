@@ -99,7 +99,7 @@ function powerBtn(){
 }
 
 // ---------- load the printed parts ----------
-const gltf = await new GLTFLoader().loadAsync('./kids-piano.glb');
+const gltf = await new GLTFLoader().loadAsync('./kids-piano.glb?t=' + Date.now());
 const root = gltf.scene.children[0];
 root.rotation.set(0,0,0); root.scale.set(1,1,1); root.updateMatrixWorld(true);
 const parts = {};
@@ -176,7 +176,7 @@ if(VIEW==='hero'){
     ['LilyGO T8','slides between the rails',['T8',[0,-1,1]],[-40,170]],
     ['Micro-USB','charging port',[88,2.5,9],[150,-10]],
     ['Speaker','sits in its fence',['Speaker',[-1,0,1]],[-200,-50]],
-    ['Power button','push into the pocket',['Power',[1,1,1]],[140,-120]],
+    ['Power button','sits on its shelf, glued',['Power',[1,1,1]],[140,-120]],
     ['Battery opening','closed by the hatch',[-40,16,2],[-230,90]],
   ];
   if(VIEW==='battery'){ // piano flipped upside down, hatch lifted off

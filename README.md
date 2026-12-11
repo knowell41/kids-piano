@@ -238,9 +238,8 @@ Serial commands: `d` plays the demo, `s` stops it, `0`–`6` sets the volume.
 
 - Slide the **T8** between its rails with the micro-USB port at the hole in the right wall.
 - Drop the **speaker** into its fence under the grille, facing up.
-- Drop the **power button** into its pocket from above, button towards the right wall, so it
-  pokes out through the wall. The pocket is open on top: hold the button in with a dab of hot
-  glue.
+- Set the **power button** on its shelf by the right wall, button through the hole, body
+  pressed against the wall. Hold it there with a dab of hot glue on the shelf.
 - Fix the MAX98357A anywhere near the T8 (foam tape).
 
 ### 6b. The battery goes on the hatch
@@ -320,7 +319,7 @@ program. Change a parameter and re-export, and everything that depends on it fol
 | `mx_cut` | 14.0 mm | Switch plate cutout |
 | `spk_l`, `spk_w`, `spk_h` | 70 / 31 / 17 mm | Speaker size: **measure yours** |
 | `bat_l` | 78 mm | Battery holder length: **measure yours** |
-| `sw_w` | 8.2 mm | Power button pocket |
+| `sw_w` | 8.2 mm | Power button body size (shelf and hole) |
 | `t8_l`, `t8_w` | 65 / 26 mm | T8 board size |
 | `kgap` | 0.5 mm | Gap between white keys |
 | `bk_c` | 0.8 mm | Gap around a black key (sides and front; the front face also slopes back 2.6 mm at the top) |
@@ -339,12 +338,17 @@ the same self-tapping screws bite into it.
 - The **keys are not for CNC**: the 0.5 mm gaps between keys are too fine for a cutter and the
   sloped black-key faces need a 5-axis machine. Print them (PETG), or order them 3D-printed in
   nylon (MJF PA12).
-- The base needs one side setup, for the micro-USB opening in the right wall. Everything else
-  is machined from the top and the bottom. The power-button pocket is open on top so it can be
-  milled (an earlier version had a roof over it, which a manufacturer's check rejected as an
-  undercut).
-- Inside corners come out with about a 0.5 mm radius. The hatch, speaker and power button
-  still fit; the button pocket has small corner reliefs at the front.
+- The base is machined from the top and the bottom, plus one side setup for the micro-USB
+  and power-button holes in the right wall. It has no undercuts.
+- The case is about 27 mm deep, so the cutter that reaches the floor is about 6 mm thick.
+  The base is designed for that: spaces narrower than 6 mm that nothing sits in are filled
+  solid (around the corner screw posts, beside the speaker and the handle, between the board
+  rails), and inside corners can come out with a radius of up to 3 mm. The speaker pocket and
+  the battery opening have round corner reliefs so their parts still seat. The power button
+  sits on a plain shelf against the wall, held with hot glue.
+- The battery opening in the floor is only 2.4 mm deep, so it can be cut from below with a
+  small cutter. Its corners must stay at or under about 0.6 mm radius for the hatch to fit;
+  mention that in the order notes.
 - The switch-plate holes will have rounded corners too. Test-fit one switch in the machined
   plate before pressing in all 15.
 - The battery hatch is opened often, and threads cut into ABS wear out. Brass M2.5 heat-set
