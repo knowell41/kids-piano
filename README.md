@@ -94,8 +94,14 @@ From the bottom up:
 
 ### Filament
 
-PETG was used throughout. You need a colour for the case, plus **white and black** for the
-keys (the keys use one filament change, not a multi-colour print).
+PETG was used throughout. Colours:
+
+| Part | Colour |
+|---|---|
+| Base and battery hatch | **Blue** |
+| Lid | **Yellow** |
+| Keys | **White and black** (one filament change, not a multi-colour print) |
+| Switch plate | Any (it is hidden inside) |
 
 ---
 
@@ -333,7 +339,9 @@ program. Change a parameter and re-export, and everything that depends on it fol
 
 `cnc/` has one STEP file per machinable part: `cnc-base.step`, `cnc-lid.step`,
 `cnc-switch-plate.step` and `cnc-battery-hatch.step`. ABS works well: it machines cleanly and
-the same self-tapping screws bite into it.
+the same self-tapping screws bite into it. The case colours are blue (base and hatch) and
+yellow (lid); check which ABS colours the machine shop stocks, or order a neutral colour and
+paint it.
 
 - The **keys are not for CNC**: the 0.5 mm gaps between keys are too fine for a cutter and the
   sloped black-key faces need a 5-axis machine. Print them (PETG), or order them 3D-printed in

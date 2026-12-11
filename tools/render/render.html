@@ -36,7 +36,7 @@ const fill = new THREE.DirectionalLight(0xffffff, 0.8); fill.position.set(-250,1
 // ---------- model constants (mm, from the SolidCraft parameters) ----------
 const kp=17.78, Kw=9*kp, plateTop=15.7, swWy=-41.7, swBy=-18.5;
 const mat = (c, o={}) => new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.55, metalness:.05}, o));
-const COL = {base:0x3b82f6, lid:0x60a5fa, plate:0xf59e0b, hatch:0x22c55e};
+const COL = {base:0x3b82f6, lid:0xfacc15, plate:0x9ca3af, hatch:0x3b82f6};
 
 function edges(mesh, c=0x1f2937, a=.35){
   const e = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30),
