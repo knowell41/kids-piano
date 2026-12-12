@@ -17,7 +17,7 @@ diagram and the manual.
 | Sound | MAX98357A I2S amplifier, 3 W speaker, 15-voice synth at 32 kHz |
 | Keys | 15 × Gateron KS-9 (MX-style) switches under one printed key piece |
 | Power | 18650 Li-ion cell, charged by the T8's own charger over micro-USB |
-| Extras | Bach demo, 7 volume levels (remembered), low-battery warning |
+| Extras | Bach demo, 8 volume levels with a spoken prompt (remembered), low-battery warning |
 
 🎧 [Hear the Bach demo](firmware/bach-prelude-preview.m4a) (rendered by the same synth code
 on a computer).
@@ -230,9 +230,14 @@ If no port shows up, try another USB cable: many are charge-only.
 
 At start-up the firmware runs a **self-test** and prints it over serial (115200 baud). Any key
 reading "pressed" while you aren't touching it is a wiring fault. Then press each key once
-and watch the log.
+and watch the log. Each key prints its note (`KEY C4 (GPIO14)`), so you can see at once if two
+wires are swapped.
 
-Serial commands: `d` plays the demo, `s` stops it, `0`–`6` sets the volume.
+If your **G♯ and A♯ keys play each other's note**, their wires (GPIO34 and GPIO39) are swapped.
+Set `SWAP_GSHARP_ASHARP` to `1` near the top of `synth.h` instead of re-soldering.
+
+Serial commands: `d` plays the demo, `s` stops it, `v` opens volume mode, `0`–`7` sets a
+volume level directly.
 
 ---
 
@@ -287,7 +292,7 @@ Done!
 |---|---|
 | Switch on / off | Press the button on the right side. It plays C-E-G-A when it starts. |
 | Play Bach | Hold the **lowest** (A3) and **highest** (B4) keys together for 1 second. Any key stops it. |
-| Change the volume | Hold A3 and tap a white key: **C is quietest, B is loudest**, A is normal. It plays a note at the new volume and remembers it. |
+| Change the volume | Hold the **lowest key (A3) on its own for 3 seconds**. The piano says *"Volume control"*. Then press a white key: **the low B is quietest, the top B is loudest**, and the A just before it is normal. It plays that note at the new volume and remembers it. Press A3 again, or wait 8 seconds, to cancel. |
 | Charge | Plug micro-USB into the right side. It charges even when switched off. |
 | Low battery | Below 3.5 V it plays "uh-oh" (A then E) once a minute. Below 3.3 V it plays four falling notes and switches itself off: charge it, then press the button twice. |
 

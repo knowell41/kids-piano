@@ -106,8 +106,8 @@ body.a4 .deck{display:block}
     <thead><tr><th>To do this</th><th>Do this</th></tr></thead>
     <tbody>
       <tr><td>Turn on or off</td><td>Push the power button (right side)</td></tr>
-      <tr><td>Change the volume</td><td>Hold left A, tap a white key C (quiet) to B (loud)</td></tr>
-      <tr><td>Normal volume</td><td>Hold left A, tap the A next to the last key</td></tr>
+      <tr><td>Change the volume</td><td>Hold left A for 3 seconds, then press a white key</td></tr>
+      <tr><td>Normal volume</td><td>Hold left A for 3 seconds, then press the A next to the last key</td></tr>
       <tr><td>Play the Bach piece</td><td>Hold left A and right B together for 1 second</td></tr>
       <tr><td>Stop the Bach piece</td><td>Press any key</td></tr>
       <tr><td>Charge</td><td>Micro-USB cable, right side</td></tr>
@@ -205,9 +205,9 @@ body.a4 .deck{display:block}
   <h2>Louder or quieter</h2>
   <div class="fig kb" id="kb-vol"></div>
   <ol>
-    <li><b>Hold down</b> the first white key on the left (A).</li>
-    <li>While holding it, <b>tap</b> a white key from C to B: <b>C is quietest, B is loudest</b>, and A is normal.</li>
-    <li>A note plays at the new volume. The piano remembers it, even after being switched off.</li>
+    <li><b>Hold down</b> the first white key on the left (A) on its own for <b>3 seconds</b>.</li>
+    <li>The piano says <b>"Volume control"</b>. Now press a white key: <b>1 is quietest, 8 is loudest</b>, and 7 is normal.</li>
+    <li>A note plays at the new volume. The piano remembers it, even after being switched off. To cancel, press A again.</li>
   </ol>
 </div></section>
 
@@ -296,10 +296,10 @@ body.a4 .deck{display:block}
   <table>
     <tbody>
       <tr><td><b>No hello notes when switched on</b></td><td>Charge it for an hour, then push the button twice.</td></tr>
-      <tr><td><b>Very quiet</b></td><td>Hold left A and tap B for loudest (Louder or quieter card).</td></tr>
+      <tr><td><b>Very quiet</b></td><td>Hold left A for 3 seconds, then press the last B (Louder or quieter card).</td></tr>
       <tr><td><b>Turned off after four falling notes</b></td><td>Battery empty: charge, then push the button twice.</td></tr>
       <tr><td><b>A note plays by itself, or a key is silent</b></td><td>A wire inside is loose. Ask the grown-up who built it.</td></tr>
-      <tr><td><b>Buzzes at the loudest setting</b></td><td>Go down one step: hold left A, tap A.</td></tr>
+      <tr><td><b>Buzzes at the loudest setting</b></td><td>Go down one step: hold left A for 3 seconds, then press the A next to the last key.</td></tr>
     </tbody>
   </table>
 </div></section>
@@ -357,10 +357,10 @@ function kb(o){
 }
 const $=id=>document.getElementById(id);
 $('kb-names').innerHTML=kb({names:true,oct:true,label:'Keyboard: white keys A3 B3 C4 D4 E4 F4 G4 A4 B4, black keys A sharp 3, C sharp, D sharp, F sharp, G sharp, A sharp 4'});
-const vol={0:{fill:'#1b1b1f',text:'A',ring:true,cap:'HOLD'}};
-const tones=['#bfe9e9','#9adcdc','#72cfcf','#4fc0c0','#2fb0b0','#14a3a3','#0b7f7f'];
-for(let i=0;i<7;i++) vol[i+2]={fill:tones[i],text:String(i+1),dark:i<3,cap:i===0?'quiet':i===6?'loud':i===5?'normal':''};
-$('kb-vol').innerHTML=kb({white:vol,label:'Volume: hold the left A, tap C (1, quiet) to B (7, loud); A is 6, normal'});
+const vol={0:{fill:'#1b1b1f',text:'A',ring:true,cap:'3 SEC'}};
+const tones=['#d6f2f2','#bfe9e9','#9adcdc','#72cfcf','#4fc0c0','#2fb0b0','#14a3a3','#0b7f7f'];
+for(let i=0;i<8;i++) vol[i+1]={fill:tones[i],text:String(i+1),dark:i<4,cap:i===0?'quiet':i===7?'loud':i===6?'normal':''};
+$('kb-vol').innerHTML=kb({white:vol,label:'Volume: hold the left A for 3 seconds, then press a white key from B (1, quiet) to the last B (8, loud); A is 7, normal'});
 $('kb-demo').innerHTML=kb({white:{0:{fill:'#1b1b1f',text:'A',ring:true,cap:'HOLD'},8:{fill:'#1b1b1f',text:'B',ring:true,cap:'HOLD'}},names:true,label:'Demo: hold the left A and the right B together'});
 const cw={};WH.forEach((n,i)=>cw[i]={fill:COL[n],text:n,dark:n==='E'});
 $('kb-colors').innerHTML=kb({white:cw,label:'Note colours: C red, D orange, E yellow, F green, G blue, A purple, B pink'});

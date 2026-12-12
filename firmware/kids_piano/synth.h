@@ -4,6 +4,7 @@
 #pragma once
 #include <stdint.h>
 #include <math.h>
+#include "voice_volume.h"
 
 struct Key {
   uint8_t pin;
@@ -11,6 +12,17 @@ struct Key {
   bool    inputOnly;   // IO34..39: needs external 10k pull-up
   const char *name;
 };
+
+// If your G# and A# keys play each other's note, their two wires (GPIO34 / GPIO39) are
+// swapped. Set this to 1 instead of re-soldering. The wiring guide has G# = 34, A# = 39.
+#ifndef SWAP_GSHARP_ASHARP
+#define SWAP_GSHARP_ASHARP 0
+#endif
+#if SWAP_GSHARP_ASHARP
+static const uint8_t PIN_GS4 = 39, PIN_AS4 = 34;
+#else
+static const uint8_t PIN_GS4 = 34, PIN_AS4 = 39;
+#endif
 
 // Left-to-right order on the instrument: A A# B C C# D D# E F F# G G# A A# B
 static const Key KEYS[] = {
@@ -25,12 +37,16 @@ static const Key KEYS[] = {
   {15, 349.23f, false, "F4"},
   { 2, 369.99f, false, "F#4"},
   {22, 392.00f, false, "G4"},
-  {34, 415.30f, true,  "G#4"},
+  {PIN_GS4, 415.30f, true, "G#4"},
   {19, 440.00f, false, "A4"},
-  {39, 466.16f, true,  "A#4"},
+  {PIN_AS4, 466.16f, true, "A#4"},
   {23, 493.88f, false, "B4"},
 };
 static const int NKEYS = sizeof(KEYS) / sizeof(KEYS[0]);
+
+// Octave shift for everything the piano plays (keys, demo, tunes).
+// 1.0 = as labelled above (A3..B4); 2.0 = one octave up (A4..B5); 0.5 = one down.
+static const float PITCH_SHIFT = 1.0f;
 
 // ---------------- audio settings ----------------
 static const int   SAMPLE_RATE   = 32000;
@@ -69,10 +85,10 @@ static float decayMul[NHARM];
 static float releaseMul;
 
 // ---------------- volume ----------------
-// 7 levels in 3 dB steps, one per white key C4..B4. Level 5 (A4) = MASTER_GAIN.
-static const int   NVOL = 7;
-static const int   VOL_DEFAULT = 5;
-static const float VOL_DB[NVOL] = {-15.0f, -12.0f, -9.0f, -6.0f, -3.0f, 0.0f, 3.0f};
+// 8 levels in 3 dB steps, one per white key B3..B4. Level 6 (A4) = MASTER_GAIN.
+static const int   NVOL = 8;
+static const int   VOL_DEFAULT = 6;
+static const float VOL_DB[NVOL] = {-18.0f, -15.0f, -12.0f, -9.0f, -6.0f, -3.0f, 0.0f, 3.0f};
 static float masterGain = MASTER_GAIN;
 static int   volumeLevel = VOL_DEFAULT;
 
@@ -109,7 +125,7 @@ static void startVoice(Voice &v, float freq) {
   v.active = true;
 }
 
-static void noteOn(int k)  { startVoice(voices[k], KEYS[k].freq); }
+static void noteOn(int k)  { startVoice(voices[k], KEYS[k].freq * PITCH_SHIFT); }
 static void noteOff(int k) { voices[k].held = false; }
 
 static bool renderVoice(Voice &v, float gain, float *mix) {
@@ -136,6 +152,27 @@ static bool renderVoice(Voice &v, float gain, float *mix) {
   return true;
 }
 
+// ---------------- spoken prompt ----------------
+// "Volume control", 16 kHz 8-bit, played at SAMPLE_RATE with linear interpolation.
+static const float VOICE_GAIN = 2.0f;     // about as loud as one key at the same volume level
+static float voicePos = -1.0f;           // < 0: not playing
+static void voiceStart() { voicePos = 0.0f; }
+static bool voicePlaying() { return voicePos >= 0.0f; }
+
+static bool renderSpeech(float *mix) {
+  if (voicePos < 0.0f) return false;
+  const float step = (float)VOICE_VOL_RATE / SAMPLE_RATE;
+  for (int i = 0; i < BLOCK; i++) {
+    int j = (int)voicePos;
+    if (j >= VOICE_VOL_LEN - 1) { voicePos = -1.0f; break; }
+    float f = voicePos - j;
+    float s = (VOICE_VOL[j] * (1.0f - f) + VOICE_VOL[j + 1] * f) * (1.0f / 127.0f);
+    mix[i] += s * VOICE_GAIN;
+    voicePos += step;
+  }
+  return true;
+}
+
 // Renders one block of stereo 16-bit samples. Returns true if anything is sounding.
 static bool renderMix(int16_t *out) {
   static float mix[BLOCK];
@@ -143,6 +180,7 @@ static bool renderMix(int16_t *out) {
   bool any = false;
   for (int k = 0; k < NKEYS; k++) any |= renderVoice(voices[k], 1.0f, mix);
   for (int d = 0; d < NDEMO; d++) any |= renderVoice(demoVoices[d], DEMO_GAIN, mix);
+  any |= renderSpeech(mix);
   for (int i = 0; i < BLOCK; i++) {
     float x = mix[i] * masterGain;
     x = x / (1.0f + fabsf(x));          // soft limiter: chords never clip harshly
@@ -185,7 +223,7 @@ static int      demoBar = 0, demoStep = 0;
 static uint32_t demoSamples = 0, demoNextAt = 0;
 static uint32_t demoNotes = 0, demoSteals = 0;
 
-static float midiHz(int m) { return 440.0f * powf(2.0f, (m - 69) / 12.0f); }
+static float midiHz(int m) { return PITCH_SHIFT * 440.0f * powf(2.0f, (m - 69) / 12.0f); }
 
 static void demoPedal() { for (int d = 0; d < NDEMO; d++) demoVoices[d].held = false; }
 

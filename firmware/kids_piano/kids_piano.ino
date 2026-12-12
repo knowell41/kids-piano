@@ -5,8 +5,10 @@
   Sound: polyphonic additive "piano-ish" synth, 32 kHz, 16-bit, I2S to MAX98357A (synth.h).
   Demo: J.S. Bach, Prelude in C major BWV 846. Hold A3 + B4 together for 1 s to play it;
         any key press stops it. Over USB serial (115200): 'd' = play, 's' = stop.
-  Volume: hold A3 and tap a white key, C4 (quietest, -15 dB) .. B4 (loudest, +3 dB),
-        3 dB per step; A4 = default. Saved across power-off. Serial: '0'..'6'.
+  Volume: hold the left A (A3) on its own for 3 s. The piano says "Volume control";
+        then press a white key, B3 (quietest, -18 dB) .. B4 (loudest, +3 dB), 3 dB per
+        step; A4 = normal. Left A again, or 8 s without a choice, cancels. Saved across
+        power-off. Serial: 'v' = volume mode, '0'..'7' = set a level directly.
   Power: low-battery warning + shutdown via the T8's VBAT/2 divider on IO35.
 
   Wiring (see wiring.html):
@@ -45,8 +47,10 @@ static uint32_t lastChange[NKEYS];
 static int16_t  i2sBuf[BLOCK * 2];   // stereo interleaved
 static Preferences prefs;
 
-// White keys C4 D4 E4 F4 G4 A4 B4 (KEYS indices) -> volume levels 0..6
-static const int VOL_KEYS[NVOL] = {3, 5, 7, 8, 10, 12, 14};
+// White keys B3 C4 D4 E4 F4 G4 A4 B4 (KEYS indices) -> volume levels 0..7
+static const int VOL_KEYS[NVOL] = {2, 3, 5, 7, 8, 10, 12, 14};
+static const uint32_t VOL_HOLD_MS = 3000;   // hold the left A alone this long
+static const uint32_t VOL_MODE_MS = 8000;   // volume mode gives up after this
 static int volKeyLevel(int k) {
   for (int i = 0; i < NVOL; i++) if (VOL_KEYS[i] == k) return i;
   return -1;
@@ -80,14 +84,35 @@ static void playTune(const int *keys, int n, int ms);
 
 static void applyVolume(int lvl, bool confirm) {
   setVolumeLevel(lvl);
-  prefs.putUChar("vol", (uint8_t)volumeLevel);
+  prefs.putUChar("vol8", (uint8_t)volumeLevel);
   Serial.printf("VOLUME level %d (%+.0f dB, gain %.3f) saved\n",
                 volumeLevel, VOL_DB[volumeLevel], masterGain);
   if (confirm) { int k = VOL_KEYS[volumeLevel]; playTune(&k, 1, 120); }
 }
 
-static int      volPending = -1;
-static uint32_t volPressAt = 0;
+// ---------------- volume mode ----------------
+static bool     volMode = false;
+static uint32_t volModeAt = 0;
+static bool     comboBlocked = false;   // keys still held from volume mode must not start the demo
+
+static void enterVolumeMode() {
+  if (demoOn) demoStop();
+  for (int k = 0; k < NKEYS; k++) noteOff(k);
+  volMode = true;
+  volModeAt = millis();
+  comboBlocked = true;
+  voiceStart();
+  Serial.println("VOLUME mode: press a white key B..B (quiet..loud), left A cancels");
+}
+
+static void leaveVolumeMode(bool cancelled) {
+  volMode = false;
+  if (cancelled) {
+    Serial.println("VOLUME mode cancelled");
+    const int bye[] = {7, 3};            // E4 C4: falling "never mind"
+    playTune(bye, 2, 110);
+  }
+}
 
 static void scanKeys() {
   uint32_t now = millis();
@@ -97,34 +122,43 @@ static void scanKeys() {
     if (pressed != stableState[k] && (now - lastChange[k]) >= DEBOUNCE_MS) {
       stableState[k] = pressed;
       if (pressed) {
+        Serial.printf("KEY %s (GPIO%d)\n", KEYS[k].name, KEYS[k].pin);
+        if (volMode) {                   // keys choose a level instead of playing
+          int lvl = volKeyLevel(k);
+          if (k == DEMO_KEY_LO) leaveVolumeMode(true);
+          else if (lvl >= 0) { leaveVolumeMode(false); applyVolume(lvl, true); }
+          continue;
+        }
         if (demoOn) { demoStop(); Serial.println("DEMO stopped by key"); }
         noteOn(k);
-        Serial.printf("KEY %s (GPIO%d)\n", KEYS[k].name, KEYS[k].pin);
-        // Volume: a white key pressed while A3 is held. Applied on a short release
-        // (< 1 s), so holding A3 + B4 still starts the demo instead.
-        if (k != DEMO_KEY_LO && stableState[DEMO_KEY_LO] && volKeyLevel(k) >= 0) {
-          volPending = k;
-          volPressAt = now;
-        }
       } else {
         noteOff(k);
-        if (k == volPending) {
-          volPending = -1;
-          if (stableState[DEMO_KEY_LO] && now - volPressAt < DEMO_HOLD_MS)
-            applyVolume(volKeyLevel(k), true);
-        }
       }
     }
+  }
+  if (!stableState[DEMO_KEY_LO]) comboBlocked = false;
+
+  if (volMode && !voicePlaying() && now - volModeAt > VOL_MODE_MS) leaveVolumeMode(true);
+
+  // Hold the left A on its own for 3 s to enter volume mode. Any other key down
+  // restarts the wait, so chords and the demo combo never trigger it.
+  static uint32_t aloneSince = 0;
+  bool othersDown = false;
+  for (int k = 1; k < NKEYS; k++) othersDown |= stableState[k];
+  if (!volMode && stableState[DEMO_KEY_LO] && !othersDown && !comboBlocked) {
+    if (aloneSince == 0) aloneSince = now ? now : 1;
+    if (now - aloneSince >= VOL_HOLD_MS) { aloneSince = 0; enterVolumeMode(); }
+  } else {
+    aloneSince = 0;
   }
 
   // Hold the two end keys (A3 + B4) together for 1 s to start the demo.
   static uint32_t comboSince = 0;
   static bool comboUsed = false;
-  if (stableState[DEMO_KEY_LO] && stableState[DEMO_KEY_HI]) {
+  if (!volMode && !comboBlocked && stableState[DEMO_KEY_LO] && stableState[DEMO_KEY_HI]) {
     if (comboSince == 0) comboSince = now ? now : 1;
     if (!comboUsed && now - comboSince >= DEMO_HOLD_MS) {
       comboUsed = true;
-      volPending = -1;                  // long hold = demo, not a volume change
       noteOff(DEMO_KEY_LO);
       noteOff(DEMO_KEY_HI);
       startDemo();
@@ -139,6 +173,7 @@ static void serialCommands() {
   while (Serial.available()) {
     int c = Serial.read();
     if (c == 'd') startDemo();
+    else if (c == 'v' && !volMode) enterVolumeMode();
     else if (c >= '0' && c < '0' + NVOL) applyVolume(c - '0', true);
     else if (c == 's' && demoOn) { demoStop(); Serial.println("DEMO stopped"); }
   }
@@ -226,7 +261,11 @@ void setup() {
 
   synthInit();
   prefs.begin("piano", false);
-  setVolumeLevel(prefs.getUChar("vol", VOL_DEFAULT));
+  // "vol8" = 8-level scale. Older firmware saved "vol" on a 7-level scale starting
+  // one step higher (-15 dB), so the same loudness is that value + 1.
+  if (prefs.isKey("vol8"))     setVolumeLevel(prefs.getUChar("vol8", VOL_DEFAULT));
+  else if (prefs.isKey("vol")) setVolumeLevel(prefs.getUChar("vol", VOL_DEFAULT - 1) + 1);
+  else                         setVolumeLevel(VOL_DEFAULT);
   setupI2S();
 
   int mv = readBatteryMv();
